@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="La arquitectura de lo que perdí — Novela de Andresito Leclerc.">
+  <title>La arquitectura de lo que perdí | Andresito Leclerc</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="topbar-brand" id="homeBtn" type="button" aria-label="Ir a la portada">
+      <span class="brand-icon" aria-hidden="true"></span>
+      <span class="brand-name">La arquitectura de lo que perdí</span>
+    </button>
+    <div class="topbar-controls">
+      <button class="ui-btn" id="tocToggle" type="button" aria-expanded="false" aria-controls="tocDrawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Índice</span>
+      </button>
+      <div class="font-controls" aria-label="Tamaño de texto">
+        <button class="ui-btn ui-btn-icon" id="fontDown" type="button" aria-label="Reducir texto">A-</button>
+        <button class="ui-btn ui-btn-icon" id="fontUp" type="button" aria-label="Aumentar texto">A+</button>
+      </div>
+      <button class="ui-btn" id="themeToggle" type="button" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a7 7 0 1 0 9 9 9 9 0 0 1-9-9Z"/></svg>
+        <span id="themeLabel">Tema</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Cover -->
+    <section class="cover" id="coverView">
+      <div class="cover-card">
+        <div class="cover-book">
+          <div class="cover-front">
+            <div class="cover-front-inner">
+              <p class="cover-kicker">Una novela</p>
+              <h1 class="cover-title">La arquitectura<br>de lo que perdí</h1>
+              <div class="cover-line"></div>
+              <p class="cover-author">Andresito Leclerc</p>
+              <p class="cover-genre">Romance · Suspenso psicológico · Ficción especulativa</p>
+            </div>
+          </div>
+        </div>
+        <div class="cover-intro">
+          <p class="cover-eyebrow">Borrador en lectura</p>
+          <h2 class="cover-heading">Una historia sobre el amor, el control y lo que no supimos soltar.</h2>
+          <p class="cover-text">Andrés creía poder entenderlo todo: las emociones, los silencios, las grietas de los demás. Pero conocer a la niña de mis ojos, desarmó cada cálculo que tenía resuelto y abrió la pregunta que nunca dejó de dolerle.</p>
+          <div class="cover-meta">
+            <span>4 partes</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>40 capítulos</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span id="coverProgress">0% leído</span>
+          </div>
+          <div class="cover-actions">
+            <button class="btn-primary" id="startBtn" type="button">Comenzar a leer</button>
+            <button class="btn-link" id="continueBtn" type="button" style="display:none;">Continuar donde lo dejé</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reader -->
+    <section class="reader" id="readerView" aria-label="Lectura">
+      <div class="reader-top">
+        <p class="reader-location" id="readerLocation">Parte I · Capítulo 1</p>
+        <p class="reader-progress" id="readerProgress">0 / 40 leídos</p>
+      </div>
+
+      <div class="book-page">
+        <div class="book-page-inner">
+          <div class="book-page-header">
+            <span id="pageHeaderLeft">La arquitectura de lo que perdí</span>
+            <span id="pageHeaderRight">Andresito Leclerc</span>
+          </div>
+
+          <article class="chapter" id="chapterArea">
+            <p class="chapter-part" id="chapterPartLabel">Parte I: El cálculo de un encuentro</p>
+            <p class="chapter-num" id="chapterNum">Capítulo 1</p>
+            <h2 class="chapter-title" id="chapterTitle">La ecuación de un error</h2>
+            <div class="chapter-divider" aria-hidden="true"><span></span></div>
+            <div class="chapter-body" id="chapterBody"></div>
+          </article>
+
+          <div class="book-page-footer">
+            <span id="pageFooterLeft">Andrés</span>
+            <span id="pageFooterRight"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reader-nav">
+        <button class="nav-btn" id="prevChapter" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Anterior</span>
+        </button>
+        <div class="reader-nav-center">
+          <button class="btn-link mark-btn" id="markReadBtn" type="button">Marcar como leído</button>
+        </div>
+        <button class="nav-btn nav-btn-next" id="nextChapter" type="button">
+          <span>Siguiente</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- TOC Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+  <aside class="drawer" id="tocDrawer" aria-hidden="true" aria-label="Índice">
+    <div class="drawer-head">
+      <div>
+        <p class="drawer-kicker">Contenido</p>
+        <h2 class="drawer-title">Índice</h2>
+      </div>
+      <button class="ui-btn ui-btn-icon" id="closeDrawer" type="button" aria-label="Cerrar índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="tocBody"></div>
+  </aside>
+
+  <footer class="site-footer">
+    <p>La arquitectura de lo que perdí · Andresito Leclerc</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
